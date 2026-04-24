@@ -3,19 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strategia API Social | Report Tecnico</title>
+    <title>Strategia API Social | Report Tecnico Definitivo</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-body: #f1f5f9;
+            --bg-body: #f8fafc;
             --bg-card: #ffffff;
             --text-main: #1e293b;
             --text-muted: #64748b;
             --brand-primary: #2563eb;
             --brand-secondary: #0f172a;
+            --brand-tertiary: #6366f1;
             --accent: #38bdf8;
             --success: #10b981;
             --warning: #f59e0b;
+            --danger: #ef4444;
             --border-color: #e2e8f0;
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
             --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
@@ -62,12 +64,29 @@
             font-weight: 700;
             letter-spacing: -0.025em;
             margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
         }
 
         .header p {
             color: #94a3b8;
             font-size: 1.1rem;
             font-weight: 300;
+            position: relative;
+            z-index: 2;
+        }
+
+        .version-badge {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+            border: 1px solid rgba(255,255,255,0.2);
         }
 
         /* Section Titles */
@@ -75,7 +94,7 @@
             font-size: 1.5rem;
             font-weight: 600;
             color: var(--brand-secondary);
-            margin: 2.5rem 0 1.5rem;
+            margin: 3rem 0 1.5rem;
             display: flex;
             align-items: center;
             gap: 12px;
@@ -101,50 +120,18 @@
             border: 1px solid var(--border-color);
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
-
+        table { width: 100%; border-collapse: collapse; text-align: left; }
         thead { background-color: #f8fafc; }
-
-        th {
-            padding: 1rem 1.5rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            font-size: 0.875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border-bottom: 2px solid var(--border-color);
-        }
-
-        td {
-            padding: 1.25rem 1.5rem;
-            border-bottom: 1px solid var(--border-color);
-            vertical-align: middle;
-        }
-
+        th { padding: 1rem 1.5rem; font-weight: 600; color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid var(--border-color); }
+        td { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
         tr:last-child td { border-bottom: none; }
-        
         tr:hover { background-color: #f8fafc; }
 
-        .price-badge {
-            background: #dcfce7;
-            color: #166534;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.875rem;
-        }
+        .price-badge { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 0.875rem; }
 
         /* Grid Cards */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        
         .card {
             background: var(--bg-card);
             border-radius: 12px;
@@ -154,107 +141,39 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--brand-primary);
-        }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--brand-primary); }
+        .card h3 { font-size: 1.25rem; color: var(--brand-secondary); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #f1f5f9; }
+        .card ul { list-style: none; }
+        .card li { margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; font-size: 0.95rem; color: var(--text-main); }
+        .card li::before { content: '→'; position: absolute; left: 0; color: var(--brand-primary); font-weight: bold; }
 
-        .card h3 {
-            font-size: 1.25rem;
-            color: var(--brand-secondary);
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid #f1f5f9;
-        }
-
-        .card ul {
-            list-style: none;
-        }
-
-        .card li {
-            margin-bottom: 0.75rem;
-            padding-left: 1.5rem;
-            position: relative;
-            font-size: 0.95rem;
-            color: var(--text-main);
-        }
-
-        .card li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--brand-primary);
-            font-weight: bold;
-        }
+        /* Feature Cards (New Section) */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+        .feature-card { background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); border-left: 4px solid var(--brand-tertiary); box-shadow: var(--shadow-sm); }
+        .feature-card h4 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--brand-secondary); display: flex; align-items: center; gap: 8px; }
+        .feature-card p { font-size: 0.9rem; color: var(--text-muted); }
+        .feature-card.warning { border-left-color: var(--warning); }
+        .feature-card.success { border-left-color: var(--success); }
 
         /* Timeline / Roadmap */
-        .timeline {
-            position: relative;
-            padding-left: 2rem;
-            margin-top: 1.5rem;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0; top: 0; bottom: 0;
-            width: 2px;
-            background: var(--border-color);
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 2.5rem;
-            background: var(--bg-card);
-            padding: 1.5rem;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -33px;
-            top: 24px;
-            width: 14px;
-            height: 14px;
-            background: var(--brand-primary);
-            border: 4px solid var(--bg-body);
-            border-radius: 50%;
-        }
-
-        .timeline-item h4 {
-            color: var(--brand-primary);
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
+        .timeline { position: relative; padding-left: 2rem; margin-top: 1.5rem; }
+        .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--border-color); }
+        .timeline-item { position: relative; margin-bottom: 2.5rem; background: var(--bg-card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); }
+        .timeline-item::before { content: ''; position: absolute; left: -33px; top: 24px; width: 14px; height: 14px; background: var(--brand-primary); border: 4px solid var(--bg-body); border-radius: 50%; }
+        .timeline-item h4 { color: var(--brand-primary); font-size: 1.1rem; margin-bottom: 0.5rem; }
 
         /* Pro Tip */
-        .alert {
-            background: #eff6ff;
-            border-left: 4px solid var(--brand-primary);
-            padding: 1.5rem;
-            border-radius: 0 8px 8px 0;
-            margin-top: 3rem;
-            display: flex;
-            gap: 1rem;
-        }
-
+        .alert { background: #eff6ff; border-left: 4px solid var(--brand-primary); padding: 1.5rem; border-radius: 0 8px 8px 0; margin-top: 3rem; margin-bottom: 3rem; display: flex; gap: 1rem; }
         .alert strong { color: #1e3a8a; }
 
-        /* Print Settings */
         @media print {
             body { background: white; color: black; padding: 0; font-size: 11pt; }
             .container { max-width: 100%; }
             .header { padding: 2rem; background: transparent; color: black; border-bottom: 3px solid black; box-shadow: none; border-radius: 0; margin-bottom: 1rem; }
             .header h1 { font-size: 24pt; color: black; }
-            .header p { color: #333; }
-            .card, .timeline-item, .table-wrapper { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+            .header p, .version-badge { color: #333; }
+            .card, .timeline-item, .table-wrapper, .feature-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
             .alert { background: transparent; border: 1px solid #000; break-inside: avoid; }
-            .timeline::before { background: #000; }
-            .timeline-item::before { background: #000; border-color: #fff; }
         }
     </style>
 </head>
@@ -262,6 +181,7 @@
 
 <div class="container">
     <header class="header">
+        <div class="version-badge">v2.0 - Architecture Validated</div>
         <h1>Social Data Intelligence</h1>
         <p>Framework Operativo per Prospecting & Analisi Competitiva</p>
     </header>
@@ -282,7 +202,7 @@
                     <td><strong>Apify</strong></td>
                     <td>Generalista / Copertura FB & IG</td>
                     <td><span class="price-badge">$29 / mese</span></td>
-                    <td>Alta (Buon anti-blocking)</td>
+                    <td>Alta (Richiede Proxy per IG)</td>
                 </tr>
                 <tr>
                     <td><strong>Netrows</strong></td>
@@ -330,12 +250,32 @@
             <h3>Video (TikTok & YT)</h3>
             <ul>
                 <li><strong>TikTok Trends:</strong> Audio e hashtag utilizzati, tasso di viralità.</li>
-                <li><strong>YouTube Stats:</strong> Views totali, iscritti e frequenza di caricamento (tramite API ufficiale V3).</li>
+                <li><strong>YouTube Stats:</strong> Views totali, iscritti e frequenza di caricamento (API V3).</li>
             </ul>
         </div>
     </div>
 
-    <h2 class="section-title"><span>3</span> Roadmap di Evoluzione Tecnica</h2>
+    <h2 class="section-title"><span>3</span> Ottimizzazioni Avanzate & Compliance</h2>
+    <div class="feature-grid">
+        <div class="feature-card warning">
+            <h4>🛡️ Il Muro di Instagram</h4>
+            <p>IG è la piattaforma più ostile allo scraping. Per usare Apify su scala dovrai noleggiare i <strong>Residential Proxies</strong>, simulando accessi da smartphone reali italiani per evitare blocchi.</p>
+        </div>
+        <div class="feature-card success">
+            <h4>⚡ L'Alternativa No-Code</h4>
+            <p>Vuoi partire subito senza programmare? <strong>Phantombuster</strong> offre scraper pronti all'uso per estrarre follower IG o dipendenti LinkedIn ed esportarli direttamente su Google Sheets.</p>
+        </div>
+        <div class="feature-card">
+            <h4>⚖️ GDPR in Italia</h4>
+            <p>I dati di pagine e aziende sono pubblici. Ma estrarre email personali da LinkedIn per inviare <em>Cold Email</em> è rischioso. Usa l'estrazione per ricerca, ma contatta tramite info@ o DM interni.</p>
+        </div>
+        <div class="feature-card">
+            <h4>🔗 Il Collante (Make.com)</h4>
+            <p>Non copiare i dati a mano. Usa <strong>Make.com</strong> per automatizzare: quando Apify finisce una scansione, Make invia i dati al tuo CRM e ti manda una notifica su Slack o via email.</p>
+        </div>
+    </div>
+
+    <h2 class="section-title"><span>4</span> Roadmap di Evoluzione Tecnica</h2>
     <div class="timeline">
         <div class="timeline-item">
             <h4>Livello 1: Bootstrap (Cost-Zero)</h4>
@@ -344,7 +284,7 @@
         
         <div class="timeline-item">
             <h4>Livello 2: Professional Stack</h4>
-            <p>Implementazione di <strong>Apify</strong> per Instagram/Facebook e <strong>Netrows</strong> per LinkedIn. I dati vengono convogliati automaticamente in un CRM (o Airtable) per alimentare il team commerciale.</p>
+            <p>Integrazione di Make.com per automatizzare Apify (con proxy) e Netrows. I dati vengono convogliati automaticamente in un CRM o database (es. Airtable) per alimentare il team commerciale.</p>
         </div>
 
         <div class="timeline-item">
@@ -358,7 +298,6 @@
             <strong>💡 Insight Commerciale:</strong> Il valore più alto per la vendita si ottiene incrociando i dati. Un'azienda che assume su LinkedIn ma non ha Ads attivi su Facebook è un target perfetto (hanno budget per crescere, ma non stanno sfruttando la domanda consapevole sui social).
         </div>
     </div>
-
 </div>
 
 </body>
