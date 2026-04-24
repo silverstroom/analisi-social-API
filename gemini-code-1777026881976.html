@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategia API Social | Report Tecnico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --brand-primary: #2563eb;
+            --brand-secondary: #0f172a;
+            --accent: #38bdf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, var(--brand-secondary), #1e293b);
+            color: white;
+            padding: 3rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            top: -50%; right: -10%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(56,189,248,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--brand-secondary);
+            margin: 2.5rem 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title span {
+            background: var(--brand-primary);
+            color: white;
+            width: 32px; height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        /* Table Design */
+        .table-wrapper {
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead { background-color: #f8fafc; }
+
+        th {
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        
+        tr:hover { background-color: #f8fafc; }
+
+        .price-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* Grid Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.75rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--brand-primary);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--brand-secondary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--brand-primary);
+            font-weight: bold;
+        }
+
+        /* Timeline / Roadmap */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 24px;
+            width: 14px;
+            height: 14px;
+            background: var(--brand-primary);
+            border: 4px solid var(--bg-body);
+            border-radius: 50%;
+        }
+
+        .timeline-item h4 {
+            color: var(--brand-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pro Tip */
+        .alert {
+            background: #eff6ff;
+            border-left: 4px solid var(--brand-primary);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 3rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .alert strong { color: #1e3a8a; }
+
+        /* Print Settings */
+        @media print {
+            body { background: white; color: black; padding: 0; font-size: 11pt; }
+            .container { max-width: 100%; }
+            .header { padding: 2rem; background: transparent; color: black; border-bottom: 3px solid black; box-shadow: none; border-radius: 0; margin-bottom: 1rem; }
+            .header h1 { font-size: 24pt; color: black; }
+            .header p { color: #333; }
+            .card, .timeline-item, .table-wrapper { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+            .alert { background: transparent; border: 1px solid #000; break-inside: avoid; }
+            .timeline::before { background: #000; }
+            .timeline-item::before { background: #000; border-color: #fff; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <h1>Social Data Intelligence</h1>
+        <p>Framework Operativo per Prospecting & Analisi Competitiva</p>
+    </header>
+
+    <h2 class="section-title"><span>1</span> Matrice Provider API</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Provider</th>
+                    <th>Caso d'Uso Ottimale</th>
+                    <th>Investimento</th>
+                    <th>Affidabilità Data Extraction</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Apify</strong></td>
+                    <td>Generalista / Copertura FB & IG</td>
+                    <td><span class="price-badge">$29 / mese</span></td>
+                    <td>Alta (Buon anti-blocking)</td>
+                </tr>
+                <tr>
+                    <td><strong>Netrows</strong></td>
+                    <td>LinkedIn B2B / Headcount tracking</td>
+                    <td><span class="price-badge">€49 / mese</span></td>
+                    <td>Eccellente (Specializzato)</td>
+                </tr>
+                <tr>
+                    <td><strong>Bright Data</strong></td>
+                    <td>Volumi Enterprise (>10k prospect)</td>
+                    <td><span class="price-badge">$499 / mese</span></td>
+                    <td>Massima (Residential Proxies)</td>
+                </tr>
+                <tr>
+                    <td><strong>Meta / Google</strong></td>
+                    <td>Dati Ads e Statistiche YouTube</td>
+                    <td><span class="price-badge" style="background: #f1f5f9; color: #475569;">Gratuito</span></td>
+                    <td>Ufficiale al 100%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="section-title"><span>2</span> Architettura Dati per Piattaforma</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Meta (FB & IG)</h3>
+            <ul>
+                <li><strong>Trasparenza Ads:</strong> Monitoraggio campagne attive, creatività e landing pages.</li>
+                <li><strong>Instagram Vitals:</strong> Calcolo Engagement Rate e storico crescita follower.</li>
+                <li><strong>Reels Performance:</strong> Analisi delle visualizzazioni medie per validare la strategia video.</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>LinkedIn B2B</h3>
+            <ul>
+                <li><strong>Company Health:</strong> Trend assunzioni storico (indicatore chiave di budget).</li>
+                <li><strong>Job Postings:</strong> Quali ruoli stanno cercando per capire i loro bisogni.</li>
+                <li><strong>Decision Makers:</strong> Estrazione diretta di profili CEO / Marketing Manager.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Video (TikTok & YT)</h3>
+            <ul>
+                <li><strong>TikTok Trends:</strong> Audio e hashtag utilizzati, tasso di viralità.</li>
+                <li><strong>YouTube Stats:</strong> Views totali, iscritti e frequenza di caricamento (tramite API ufficiale V3).</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="section-title"><span>3</span> Roadmap di Evoluzione Tecnica</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <h4>Livello 1: Bootstrap (Cost-Zero)</h4>
+            <p>Sviluppo di uno script Python in-house per interrogare gratuitamente la <strong>Meta Ad Library</strong> e le <strong>YouTube API</strong>. Utilizzo di Apify solo "on-demand" sui prospect più caldi.</p>
+        </div>
+        
+        <div class="timeline-item">
+            <h4>Livello 2: Professional Stack</h4>
+            <p>Implementazione di <strong>Apify</strong> per Instagram/Facebook e <strong>Netrows</strong> per LinkedIn. I dati vengono convogliati automaticamente in un CRM (o Airtable) per alimentare il team commerciale.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h4>Livello 3: Orchestrazione AI (Manus)</h4>
+            <p>Delega totale a <strong>Manus API</strong>. Fornendo solo il nome del prospect, l'agente AI interroga i provider, sintetizza i dati e genera una slide-deck personalizzata per la trattativa commerciale.</p>
+        </div>
+    </div>
+
+    <div class="alert">
+        <div>
+            <strong>💡 Insight Commerciale:</strong> Il valore più alto per la vendita si ottiene incrociando i dati. Un'azienda che assume su LinkedIn ma non ha Ads attivi su Facebook è un target perfetto (hanno budget per crescere, ma non stanno sfruttando la domanda consapevole sui social).
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
